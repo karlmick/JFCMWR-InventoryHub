@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.webmanifest">
+<title>Instrument Inventory</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="loginScreen" class="login-screen"><div class="login-card"><div class="login-logo">♫</div><h1>Instrument Hub</h1><p>Inventory Management System</p><form id="loginForm"><label>Username</label><input id="username" required autocomplete="username"><label>Password</label><input id="password" type="password" required autocomplete="current-password"><button class="primary login-btn">Sign In</button><div id="loginError" class="login-error"></div></form></div></div>
+
+<div id="appShell" class="app hidden">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">♫</div><div><b>Instrument Hub</b><small>Inventory & Borrowing</small></div></div>
+  <nav>
+    <button class="nav active" data-view="dashboard">Dashboard</button>
+    <button class="nav" data-view="inventory">Inventory</button>
+    <button class="nav" data-view="borrowers">Borrowers</button>
+    <button class="nav" data-view="defective">Defective</button>
+    <button class="nav" data-view="missing">Missing</button>
+    <button class="nav" data-view="history">Borrow History</button>
+    <button class="nav" id="settingsNav" data-view="settings">Backup & Settings</button>
+  </nav>
+  <div class="side-note">Offline-ready. Install from your browser menu for phone/desktop use.</div>
+</aside>
+<main>
+<header class="topbar"><button id="menuBtn" class="icon-btn">☰</button><div><h1 id="pageTitle">Dashboard</h1><span id="today"></span></div><div class="top-user"><span id="userInfo"></span><button class="secondary" id="logoutBtn">Log Out</button></div><button class="primary" id="quickAdd">＋ Add Item</button></header>
+
+<section id="dashboard" class="view active">
+  <div class="cards">
+    <div class="card"><span>Inventory Items</span><strong id="totalCount">0</strong></div>
+    <div class="card"><span>Available Stock</span><strong id="availableCount">0</strong></div>
+    <div class="card"><span>Borrowed</span><strong id="borrowedCount">0</strong></div>
+    <div class="card danger-card"><span>Defective Items</span><strong id="defectiveCount">0</strong></div>
+    <div class="card warning-card"><span>Missing Items</span><strong id="missingCount">0</strong></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="panel-head"><h2>Currently Borrowed</h2><button class="link" data-go="borrowers">View all</button></div><div id="borrowedPreview"></div></div>
+    <div class="panel"><div class="panel-head"><h2>Recent Activity</h2><button class="link" data-go="history">View history</button></div><div id="activityPreview"></div></div>
+  </div>
+</section>
+
+<section id="inventory" class="view">
+  <div class="toolbar"><input id="inventorySearch" placeholder="Search item, category, serial..."><select id="statusFilter"><option value="">All status</option><option>Available</option><option>Borrowed</option><option>Defective</option></select><button class="primary" id="addBtn">＋ Add Item</button></div>
+  <div class="panel table-wrap"><table><thead><tr><th>Item</th><th>Category</th><th>Quantity</th><th>Unit</th><th>Serial / ID</th><th>Status</th><th>Borrower</th><th>Actions</th></tr></thead><tbody id="inventoryTable"></tbody></table></div>
+</section>
+
+<section id="borrowers" class="view">
+  <div class="toolbar"><input id="borrowerSearch" placeholder="Search borrower or item..."><button class="primary" id="borrowBtn">＋ Record Borrowing</button></div>
+  <div class="panel table-wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Borrower</th><th>Contact</th><th>Borrowed</th><th>Expected Return</th><th>Actions</th></tr></thead><tbody id="borrowerTable"></tbody></table></div>
+</section>
+
+<section id="defective" class="view">
+  <div class="toolbar"><button class="primary" id="addDefectiveBtn">＋ Report Defective</button></div>
+  <div class="panel table-wrap"><table><thead><tr><th>Item</th><th>Quantity</th><th>Unit</th><th>Issue</th><th>Reported</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="defectiveTable"></tbody></table></div>
+</section>
+
+
+<section id="missing" class="view">
+  <div class="toolbar"><button class="primary" id="addMissingBtn">＋ Report Missing</button></div>
+  <div class="panel table-wrap"><table><thead><tr><th>Item</th><th>Quantity</th><th>Unit</th><th>Reported</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="missingTable"></tbody></table></div>
+</section>
+
+<section id="history" class="view">
+  <div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Item</th><th>Borrower</th><th>Action</th><th>Details</th></tr></thead><tbody id="historyTable"></tbody></table></div>
+</section>
+
+<section id="settings" class="view">
+  <div class="grid2">
+    <div class="panel"><h2>Backup</h2><p class="muted">Export your inventory and records as JSON, then import the backup on another device.</p><div class="actions"><button class="primary" id="exportBtn">Export Backup</button><label class="secondary file-btn">Import Backup<input type="file" id="importFile" accept=".json"></label></div></div>
+    <div class="panel"><h2>Data</h2><p class="muted">Data is stored locally in this browser. Keep regular backups.</p><button class="danger" id="clearBtn">Clear All Data</button></div>
+  </div>
+</section>
+</main></div>
+
+<div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">Add Item</h2><button class="icon-btn" id="closeModal">×</button></div><form id="modalForm"></form></div></div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body></html>
