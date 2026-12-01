@@ -1,0 +1,3 @@
+[build]
+  command = "unzip -oq instrument-inventory-missing-netlify.zip -d dist -x README.md"
+  publish = "dist"
